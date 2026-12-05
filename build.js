@@ -56,20 +56,22 @@ if(site.adsenseId)fs.writeFileSync(path.join(OUT,'ads.txt'),`google.com, ${site.
 fs.writeFileSync(path.join(OUT,'style.css'),css);
 if(fs.existsSync('images'))fs.cpSync('images',path.join(OUT,'images'),{recursive:true});
 console.log(`Built ${articles.length} articles, ${pages.length} pages.`);
-const redirectFile = path.join(
-  OUT,
-  'brown-leaf-tips-on-houseplants',
-  'index.html'
-);
+articles.forEach(a => {
+  if (!a.meta.redirectUrl) return;
 
-const redirectHTML = fs.readFileSync(
-  redirectFile, 'utf8'
-);
+  const url = new URL(a.meta.redirectUrl.replace(/^["']|["']$/g, ''));
 
-fs.writeFileSync(
-  redirectFile,
-  redirectHTML.replace('</head>', `
+  if (!['https:', 'http:'].includes(url.protocol)) return;
+
+  const delay = Number(a.meta.redirectDelay || 1000) / 1000;
+
+  const file = path.join(OUT, a.slug, 'index.html');
+  let html = fs.readFileSync(file, 'utf8');
+
+  html = html.replace('</head>', `
     <meta http-equiv="refresh"
-      content="1;url=https://disintegratehesitate.com/c2c6799vp?key=b8c16589351694939ecbf11cdbc5b72b">
-  </head>`)
-);
+      content="${delay};url=${attr(url.href)}">
+  </head>`);
+
+  fs.writeFileSync(file, html);
+});

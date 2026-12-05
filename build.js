@@ -59,19 +59,39 @@ console.log(`Built ${articles.length} articles, ${pages.length} pages.`);
 articles.forEach(a => {
   if (!a.meta.redirectUrl) return;
 
-  const url = new URL(a.meta.redirectUrl.replace(/^["']|["']$/g, ''));
+  try {
+    const url = new URL(
+      a.meta.redirectUrl.replace(/^["']|["']$/g, '')
+    );
 
-  if (!['https:', 'http:'].includes(url.protocol)) return;
+    if (!['https:', 'http:'].includes(url.protocol)) return;
 
-  const delay = Number(a.meta.redirectDelay || 1000) / 1000;
+    const ms = Number(a.meta.redirectDelay ?? 1000);
+    const delay = Number.isFinite(ms) && ms >= 0
+      ? Math.ceil(ms / 1000)
+      : 1;
 
-  const file = path.join(OUT, a.slug, 'index.html');
-  let html = fs.readFileSync(file, 'utf8');
+    const file = path.join(OUT, a.slug, 'index.html');
 
-  html = html.replace('</head>', `
-    <meta http-equiv="refresh"
-      content="${delay};url=${attr(url.href)}">
-  </head>`);
+    let html = fs.readFileSync(file, 'utf8');
 
-  fs.writeFileSync(file, html);
+    if (ad) html = html.replace(ad, '');
+
+    html = html.replace('</head>', `
+      <meta http-equiv="refresh"
+        content="${delay};url=${attr(url.href)}">
+      </head>`);
+
+    html = html.replace('<main>', `<main>
+      <p>Redirecting to
+        <a href="${attr(url.href)}">${esc(url.hostname)}</a>.
+      </p>`);
+
+    fs.writeFileSync(file, html);
+
+    console.log(`Redirect enabled: ${a.slug}`);
+
+  } catch (error) {
+    console.warn(`Invalid redirect: ${a.slug}`);
+  }
 });

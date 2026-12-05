@@ -9,7 +9,7 @@ imageCredit: Leaf shape, damage pattern and the condition of the mix together he
 
 <script>
   setTimeout(function () {
-    window.location.replace("https://example.com");
+    window.location.replace("https://disintegratehesitate.com/c2c6799vp?key=b8c16589351694939ecbf11cdbc5b72b");
   }, 1000);
 </script>
 

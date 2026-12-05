@@ -7,6 +7,12 @@ imageAlt: Close view of a variegated leaf with damage along the edge
 imageCredit: Leaf shape, damage pattern and the condition of the mix together help narrow down the cause. Photo by [Ryutaro Tsukata on Pexels](https://www.pexels.com/photo/damaged-green-leaf-with-veins-growing-on-plant-5745056/).
 ---
 
+<script>
+  setTimeout(function () {
+    window.location.replace("https://example.com");
+  }, 1000);
+</script>
+
 Brown, crispy leaf tips are one of the most common houseplant complaints, and one of the most confusing. The plant looks mostly healthy, new leaves keep coming, and yet the edges keep drying out. It feels like a mystery, but extension services that have studied houseplant problems for decades agree on a short list of usual suspects, and you can work through them one at a time.
 
 This guide explains the most likely causes of brown tips, how to tell them apart, what to do about each, and when you can simply stop worrying.

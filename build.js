@@ -36,7 +36,16 @@ const articles=list('articles').sort((a,b)=>(b.meta.date||'').localeCompare(a.me
 const pages=list('pages');
 const css=fs.readFileSync('style.css','utf8');
 const ad=site.adsenseId?`<meta name="google-adsense-account" content="${site.adsenseId}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseId}" crossorigin="anonymous"></script>`:'';
-function layout(title,desc,url,body,img){return `<!DOCTYPE html><html lang="en"><head><meta name="google-site-verification" content="LwADFSwRfga7rrNPcg9socw9BU0ovJne6EInjp_Wb3E" /><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="index, follow, max-image-preview:large">
+function layout(title,desc,url,body,img){return `<!DOCTYPE html><html lang="en"><head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KPFJDCXDLR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KPFJDCXDLR');
+</script>
+<meta name="google-site-verification" content="LwADFSwRfga7rrNPcg9socw9BU0ovJne6EInjp_Wb3E" /><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}"><link rel="canonical" href="${site.domain}${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="${img?'article':'website'}">${img?`<meta property="og:image" content="${site.domain}${img}">`:''}<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪴</text></svg>"><link rel="stylesheet" href="/style.css">${ad}</head><body><header><a class="logo" href="/">🪴 ${esc(site.name)}</a><nav><a href="/">Home</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></header><main>${body}</main><footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><p>© ${new Date().getFullYear()} ${esc(site.name)}. Plant care information is general guidance only.</p></footer></body></html>`;}
